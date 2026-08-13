@@ -1,0 +1,1432 @@
+# Tax Art Solutions - Production Ready HTML Landing Page
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tax Art Solutions - Elite Financial & Tax Consultancy Firm in Basavanagudi, Bengaluru. Expert corporate compliance, GST, tax filing, and advisory.">
+    <title>Tax Art Solutions | Premium Tax & Financial Consultancy</title>
+    
+    <!-- External Infrastructure & Typography (Whitelisted CDNs Only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Modern CSS Design Tokens & Variable Infrastructure */
+        :root {
+            --primary: #0F1A2C;       /* Deep Luxury Slate Navy */
+            --secondary: #1E2D42;     /* Midtone Corporate Blue */
+
+            --accent: #B89047;        /* Matte Gold / Brass Accent */
+            --accent-hover: #967333;  /* Deep Gold Hover state */
+            --text-main: #2D3748;     /* High Contrast Charcoal */
+            --text-muted: #64748B;    /* Accessible Muted Gray */
+            --bg-light: #F8FAFC;      /* Soft Canvas Off-White */
+            --bg-white: #FFFFFF;      /* Clean Panel White */
+            --success: #10B981;       /* Compliance Green */
+            --shadow-sm: 0 1px 3px rgba(15, 26, 44, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(15, 26, 44, 0.07), 0 2px 4px -1px rgba(15, 26, 44, 0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(15, 26, 44, 0.08), 0 4px 6px -2px rgba(15, 26, 44, 0.03);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Core Structural Rules & Layout Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Lora', serif;
+        }
+
+        /* Responsive Utilities & Structural Containers */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin-right: auto;
+            margin-left: auto;
+            padding-right: 1.5rem;
+
+            padding-left: 1.5rem;
+        }
+
+        /* Accessibility: Focused Visible Outlines */
+        *:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* Premium Navigation Bar Styles */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-b: 1px solid rgba(226, 232, 240, 0.8);
+            backdrop-filter: blur(12px);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+
+        }
+        
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background-color: var(--primary);
+            color: var(--accent);
+
+            width: 2.75rem;
+            height: 2.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border: 1px solid var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+
+        .logo-text p {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            line-height: 1;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            padding: 0.65rem 1.5rem;
+
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .mobile-toggle {
+            background: none;
+
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-toggle {
+                display: none;
+            }
+        }
+
+        /* Mobile Dropdown Panel Drawer */
+        .mobile-menu {
+            position: fixed;
+            top: 5rem;
+            left: 0;
+            width: 100%;
+
+            background-color: var(--bg-white);
+            border-bottom: 2px solid var(--accent);
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+            z-index: 99;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        /* Hero Architecture Section */
+        .hero {
+            padding: 5rem 0 7rem 0;
+            background: radial-gradient(circle at right top, rgba(184, 144, 71, 0.05) 0%, transparent 45%), linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+            border-bottom: 1px solid rgba(226, 232, 240, 1);
+
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-cols: 1xl;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-cols: 12fr 10fr;
+                gap: 5rem;
+            }
+        }
+
+        .hero-text-block {
+            display: flex;
+
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .badge {
+            align-self: flex-start;
+            background-color: rgba(15, 26, 44, 0.05);
+            color: var(--primary);
+            border-left: 3px solid var(--accent);
+            padding: 0.35rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            line-height: 1.15;
+
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        .hero-title span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-w: 36rem;
+
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            border-radius: 4px;
+
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            display: inline-block;
+            text-center: center;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 2px solid var(--primary);
+            transition: var(--transition);
+            display: inline-block;
+            text-center: center;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            transform: translateY(-2px);
+        }
+
+        /* Trust Metric Components Banner */
+        .trust-banner {
+            background-color: var(--primary);
+            color: var(--bg-white);
+
+            padding: 3rem 0;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-cols: repeat(2, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .trust-grid {
+                grid-template-cols: repeat(4, 1fr);
+            }
+        }
+
+        .metric-card h3 {
+            font-family: 'Inter', sans-serif;
+
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-card p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Core Services Architectural Matrix Grid */
+        .services-section {
+            padding: 7rem 0;
+            background-color: var(--bg-light);
+        }
+
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-w: 32rem;
+
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-cols: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-cols: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-cols: repeat(3, 1fr);
+            }
+        }
+
+
+        .service-card {
+            background-color: var(--bg-white);
+            border: 1px solid rgba(226, 232, 240, 1);
+            padding: 2.5rem 2rem;
+            border-radius: 4px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            position: relative;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+
+            height: 3px;
+            background-color: var(--accent);
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: left;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(184, 144, 71, 0.3);
+        }
+
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            color: var(--accent);
+
+            font-size: 2rem;
+            background-color: rgba(184, 144, 71, 0.08);
+            width: 4rem;
+            height: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+
+            flex-grow: 1;
+        }
+
+        /* Executive Partners Directory Deck */
+        .team-section {
+            padding: 7rem 0;
+            background-color: var(--bg-white);
+            border-top: 1px solid rgba(226, 232, 240, 1);
+            border-bottom: 1px solid rgba(226, 232, 240, 1);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-cols: 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .team-grid {
+
+                grid-template-cols: repeat(3, 1fr);
+            }
+        }
+
+        .partner-card {
+            background-color: var(--bg-light);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .partner-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+
+        .partner-badge-wrapper {
+            background-color: var(--primary);
+            color: var(--accent);
+            padding: 1.5rem;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .partner-info {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+
+            flex-grow: 1;
+        }
+
+        .partner-name {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .partner-role {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .partner-desc {
+
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* 4-Step Process Execution Roadmap Pipeline */
+        .process-section {
+            padding: 7rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-cols: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .process-grid {
+
+                grid-template-cols: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .process-grid {
+                grid-template-cols: repeat(4, 1fr);
+            }
+        }
+
+        .process-card {
+            background-color: var(--bg-white);
+            border: 1px solid rgba(226, 232, 240, 1);
+            padding: 2.25rem 1.75rem;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+
+        .process-step-num {
+            font-family: 'Inter', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgba(184, 144, 71, 0.12);
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            line-height: 1;
+        }
+
+        .process-card h4 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            padding-right: 2rem;
+        }
+
+
+        .process-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Interactive Ingestion Intake Form & Verified Address Grid */
+        .contact-section {
+            padding: 7rem 0;
+            background-color: var(--bg-white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-cols: 1fr;
+            gap: 4rem;
+        }
+
+        @media (min-width: 1024px) {
+            .contact-grid {
+
+                grid-template-cols: 13fr 11fr;
+                gap: 5rem;
+            }
+        }
+
+        .intake-card {
+            background-color: var(--bg-light);
+            border: 1px solid rgba(226, 232, 240, 1);
+            padding: 3rem 2rem;
+            border-radius: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .intake-card-header {
+            border-bottom: 1px solid rgba(226, 232, 240, 1);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+
+        .intake-card-header h3 {
+            font-size: 1.65rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .intake-card-header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.25rem;
+        }
+
+        .form-group-row {
+            display: grid;
+            grid-template-cols: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+
+        }
+
+        @media (min-width: 640px) {
+            .form-group-row {
+                grid-template-cols: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            background-color: var(--bg-white);
+            border: 1px solid rgba(203, 213, 225, 1);
+            padding: 0.85rem 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--primary);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+
+            box-shadow: 0 0 0 3px rgba(184, 144, 71, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 8rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--bg-white);
+            border: none;
+            padding: 1.1rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-radius: 4px;
+
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+
+        /* Office Metadata Directory Display Block */
+        .office-details-card {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            padding: 3rem 2.5rem;
+            border-radius: 4px;
+            border-bottom: 5px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+
+            gap: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .office-card-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .office-card-header h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .office-card-header p {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+
+            letter-spacing: 0.1em;
+            margin-top: 0.25rem;
+        }
+
+        .meta-entry {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+
+        .meta-icon {
+            color: var(--accent);
+            font-size: 1.25rem;
+            margin-top: 0.2rem;
+            width: 1.5rem;
+            text-align: center;
+        }
+
+        .meta-text h4 {
+
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .meta-text p, .meta-text address {
+            font-size: 0.95rem;
+            font-style: normal;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .meta-text a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+
+            transition: var(--transition);
+        }
+
+        .meta-text a:hover {
+            color: var(--accent);
+        }
+
+        /* Production Global Footer */
+        .footer {
+            background-color: #0A111E;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 4rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+        }
+
+        .footer-wrapper {
+            display: flex;
+            flex-direction: column;
+
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        @media (min-width: 640px) {
+            .footer-wrapper {
+                flex-direction: row;
+            }
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-logo-box {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            color: var(--accent);
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .footer-brand-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Custom Ingestion Success Modal Panel Alert */
+        .custom-alert-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 26, 44, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .custom-alert-box {
+            background-color: var(--bg-white);
+            border-top: 4px solid var(--success);
+            padding: 2.5rem 2rem;
+            max-width: 28rem;
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+
+        }
+
+        .alert-icon {
+            color: var(--success);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-message {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+
+        }
+
+        .btn-alert-close {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-alert-close:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+
+        }
+
+        /* Animation System Rules Respecting Reduced Motion Configs */
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-smooth { scroll-behavior: auto !important; }
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Accessible Skip Link Target -->
+    <a href="#main-layout-content" class="sr-only focus:not-sr-only" style="position: absolute; padding: 1rem; background: var(--accent); color: var(--primary); z-index: 1001;">Skip to Main Content</a>
+
+    <!-- Sticky Navigation Block -->
+    <nav class="navbar" role="navigation" aria-label="Main Navigation">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo" aria-label="Tax Art Solutions Home">
+                <div class="logo-icon" aria-hidden="true">TAS</div>
+
+                <div class="logo-text">
+                    <h1>Tax Art Solutions</h1>
+                    <p>Consultancy Excellence</p>
+                </div>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#services" class="nav-link">Core Services</a>
+                <a href="#partners" class="nav-link">Our Experts</a>
+                <a href="#process" class="nav-link">Methodology</a>
+                <a href="#contact" class="btn-nav">Initiate Intake</a>
+            </div>
+
+            <button id="menu-toggle-btn" class="mobile-toggle" aria-label="Toggle Mobile Menu Menu Drawer" aria-expanded="false" aria-controls="mobile-dropdown-menu">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dynamic Drawer Dropdown Container -->
+
+        <div id="mobile-dropdown-menu" class="mobile-menu">
+            <a href="#services" class="nav-link" onclick="toggleMobileMenu()">Core Services</a>
+            <a href="#partners" class="nav-link" onclick="toggleMobileMenu()">Our Experts</a>
+            <a href="#process" class="nav-link" onclick="toggleMobileMenu()">Methodology</a>
+            <a href="#contact" class="btn-primary" style="text-align: center;" onclick="toggleMobileMenu()">Initiate Intake</a>
+        </div>
+    </nav>
+
+    <!-- Main Workspace Stream Grid -->
+    <main id="main-layout-content">
+
+        <!-- Architectural Hero Framework -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text-block">
+                    <div class="badge" aria-hidden="true">Statutory Regulatory Security</div>
+                    <h2 class="hero-title">Financial engineering calibrated for <span>absolute precision.</span></h2>
+                    <p class="hero-description">
+                        Tax Art Solutions orchestrates comprehensive accounting architectures, robust tax optimization structures, and streamlined compliance pathways for institutional firms and fast-growth corporate operations throughout Bengaluru.
+
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn-primary">Secure Strategic Consultation</a>
+                        <a href="#services" class="btn-secondary">Audit Practice Matrix</a>
+                    </div>
+                </div>
+                <!-- Modern Minimalist Abstract Graphic Container Side Block -->
+                <div style="position: relative; display: flex; justify-content: center;">
+                    <div style="background-color: var(--primary); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 2.5rem; width: 100%; max-width: 26rem; box-shadow: var(--shadow-lg); border-bottom: 4px solid var(--accent);">
+                        <h3 style="color: var(--accent); font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; border-b: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.7rem;">System Operation Logs</h3>
+                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem; font-family: 'Inter', sans-serif; font-size: 0.85rem; color: rgba(255,255,255,0.8);">
+                            <li style="display: flex; justify-content: space-between;"><span style="color: rgba(255,255,255,0.5);">COMPLIANCE INDEX:</span><span style="font-weight: 600; color: var(--success);"><i class="fa-solid fa-circle-check"></i> 100% BALANCED</span></li>
+                            <li style="display: flex; justify-content: space-between;"><span style="color: rgba(255,255,255,0.5);">REGULATORY TRACKING:</span><span style="font-weight: 600;">CONTINUOUS FEED</span></li>
+                            <li style="display: flex; justify-content: space-between;"><span style="color: rgba(255,255,255,0.5);">AUDIT ERROR INDEX:</span><span style="font-weight: 600; color: var(--success);">0.000% RATIO</span></li>
+                            <li style="display: flex; justify-content: space-between;"><span style="color: rgba(255,255,255,0.5);">REGIONAL OFFICE NODE:</span><span style="font-weight: 600; text-transform: uppercase;">BENGALURU, KA</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Trust Metric Metrics Data Banner -->
+        <section class="trust-banner" aria-label="Firm Track Record Metrics">
+            <div class="container trust-grid">
+                <div class="metric-card">
+                    <h3>100%</h3>
+                    <p>Filing Accuracy Log</p>
+                </div>
+                <div class="metric-card">
+                    <h3>3+</h3>
+                    <p>Expert Lead Partners</p>
+                </div>
+                <div class="metric-card">
+                    <h3>0</h3>
+                    <p>Compliance Deviation</p>
+                </div>
+                <div class="metric-card">
+                    <h3>Corporate</h3>
+
+                    <p>Fiduciary Standard</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Services Matrix Section Grid Layer -->
+        <section id="services" class="services-section" aria-labelledby="services-heading">
+            <div class="container">
+                <div class="section-header">
+                    <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; tracking: 0.15em; color: var(--accent);">Operational Registries</p>
+                    <h2 id="services-heading" class="section-title">Core Services Architecture Matrix</h2>
+                    <p class="section-subtitle">Systematized advisory, processing structures, and financial auditing engineered down to the itemized line level.</p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Service Box 01 -->
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <i class="fa-solid fa-calculator"></i>
+
+                        </div>
+                        <h3>GST Consultant Services</h3>
+                        <p>Engineered multi-state Goods & Services Tax systems architecture, input credit synchronization loops, structured routine implementation advisory, and seamless compliance frameworks.</p>
+                    </article>
+
+                    <!-- Service Box 02 -->
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3>Tax Filing Services</h3>
+                        <p>Timely and precise calculation analytics and compilation procedures for individual income tax streams, complex corporate tax networks, and statutory annualized returns execution.</p>
+                    </article>
+
+                    <!-- Service Box 03 -->
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+
+                        <h3>Accounting Services</h3>
+                        <p>Full-stack institutional bookkeeping asset infrastructure, precise drafting of dynamic financial statements, rigorous ledger tracking audits, and specialized executive MIS reporting pipelines.</p>
+                    </article>
+
+                    <!-- Service Box 04 -->
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3>Professional Tax (PT)</h3>
+                        <p>Comprehensive regulatory structural setups, rigorous payroll rate deduction advice, statutory baseline computation algorithms, and organized execution streams for employers and workforce nodes.</p>
+                    </article>
+
+                    <!-- Service Box 05 -->
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <h3>MSME Registrations</h3>
+
+                        <p>End-to-end procedural architecture guidance for securing official Udyam verification tokens, navigating parameters, and unlocking strategic government incentive programs safely.</p>
+                    </article>
+
+                    <!-- Service Box 06 -->
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <i class="fa-solid fa-folder-tree"></i>
+                        </div>
+                        <h3>Additional Corporate Services</h3>
+                        <p>General entity setup registrations across standard commercial domains, systematic corporate compliance oversight, continuous board advisory, and ongoing regulatory structural mapping.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Executive Leadership Board Directory Grid Section -->
+        <section id="partners" class="team-section" aria-labelledby="partners-heading">
+            <div class="container">
+                <div class="section-header">
+
+                    <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; tracking: 0.15em; color: var(--accent);">Fiduciary Directors</p>
+                    <h2 id="partners-heading" class="section-title">Expert Managing Partners</h2>
+                    <p class="section-subtitle">Every project and strategic compliance track is directly marshaled by a credentialed industry specialty director.</p>
+                </div>
+
+                <div class="team-grid">
+                    <!-- Partner Box 01 -->
+                    <div class="partner-card">
+                        <div class="partner-badge-wrapper" aria-hidden="true">Direct Tax / Operations Hub</div>
+                        <div class="partner-info">
+                            <h3 class="partner-name">Pavan Kumar M J</h3>
+                            <p class="partner-role">Direct Tax & MIS Lead</p>
+                            <p class="partner-desc">Architects deep structural analytics systems, manages specialized cross-corporate income tax filings, and directs executive management information streams.</p>
+                        </div>
+                    </div>
+
+                    <!-- Partner Box 02 -->
+                    <div class="partner-card">
+                        <div class="partner-badge-wrapper" aria-hidden="true">Indirect Taxation / System Vectors</div>
+
+                        <div class="partner-info">
+                            <h3 class="partner-name">Tejas U M</h3>
+                            <p class="partner-role">GST & Indirect Tax Compliance Lead</p>
+                            <p class="partner-desc">Directs systematic multi-tier indirect taxation tracking, structural input tax validation protocols, and specialized litigation audit defensive mapping.</p>
+                        </div>
+                    </div>
+
+                    <!-- Partner Box 03 -->
+                    <div class="partner-card">
+                        <div class="partner-badge-wrapper" aria-hidden="true">Corporate Governance / Structural Setup</div>
+                        <div class="partner-info">
+                            <h3 class="partner-name">Kantharaj J N</h3>
+                            <p class="partner-role">Advisor, Registration & Corporate Lead</p>
+                            <p class="partner-desc">Heads enterprise initialization mechanics, formal corporate charter structuring, licensing integration architecture, and long-range advisory operations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4-Step Process Execution Roadmap Pipeline -->
+        <section id="process" class="process-section" aria-labelledby="process-heading">
+            <div class="container">
+                <div class="section-header">
+                    <p style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; tracking: 0.15em; color: var(--accent);">Operational Sequences</p>
+                    <h2 id="process-heading" class="section-title">The Strategic Alignment Protocol</h2>
+                    <p class="section-subtitle">How our firm transforms complex statutory data inputs into crystal-clear regulatory confirmation logs.</p>
+                </div>
+
+                <div class="process-grid">
+                    <!-- Phase Card 01 -->
+                    <div class="process-card">
+                        <div class="process-step-num" aria-hidden="true">01</div>
+                        <h4>Ingestion & Mapping</h4>
+                        <p>Systematized sorting of files, accounts data parameters, and historical metrics reports into secure storage banks.</p>
+                    </div>
+
+                    <!-- Phase Card 02 -->
+                    <div class="process-card">
+
+                        <div class="process-step-num" aria-hidden="true">02</div>
+                        <h4>Dissection Audit</h4>
+                        <p>Analytical systems and expert reviews isolate internal ledger gaps, filing misalignments, or optimization options.</p>
+                    </div>
+
+                    <!-- Phase Card 03 -->
+                    <div class="process-card">
+                        <div class="process-step-num" aria-hidden="true">03</div>
+                        <h4>Execution Phase</h4>
+                        <p>Strategic formulation of calculations, precise return sheets generation, and final authorization routines.</p>
+                    </div>
+
+                    <!-- Phase Card 04 -->
+                    <div class="process-card">
+                        <div class="process-step-num" aria-hidden="true">04</div>
+                        <h4>Continuous Oversight</h4>
+                        <p>Continuous validation of tracking parameters, updates monitoring, and audit-safe filing attestation receipts logs.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive Ingestion Intake Form & Verified Address Grid -->
+        <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="contact-grid">
+                    
+                    <!-- Form Interactive Ingestion Machine -->
+                    <div class="intake-card">
+                        <div class="intake-card-header">
+                            <h3 id="contact-heading">Firm Ingestion Workspace</h3>
+                            <p>Register client records data fields below</p>
+                        </div>
+
+                        <form id="intake-form" onsubmit="handleFormSubmission(event)">
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    01. Entity / Client Corporate Title</label>
+
+                                    
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-contact-phone" class="form-label">02. Direct Contact Mobile Link</label>
+                                    <input type="tel" id="input-contact-phone" required class="form-input" placeholder="9876543210">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="input-email-addr" class="form-label">03. Secure Transmission Email Address</label>
+                                <input type="email" id="input-email-addr" required class="form-input" placeholder="operations@yourdomain.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="select-service-track" class="form-label">04. Designated Operational Practice Vector</label>
+                                <select id="select-service-track" class="form-select">
+                                    <option value="gst">GST Consultant Services (Track 01)</option>
+                                    <option value="tax-filing">Tax Filing Optimization (Track 02)</option>
+                                    <option value="accounting">Accounting & MIS Advisory (Track 03)</option>
+
+                                    <option value="pt">Professional Tax Management (Track 04)</option>
+                                    <option value="msme">MSME Udyam Certification (Track 05)</option>
+                                    <option value="corporate">Additional Corporate Services (Track 06)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 2rem;">
+                                <label for="textarea-scope" class="form-label">05. Scope Matrix Context Parameters</label>
+                                <textarea id="textarea-scope" required class="form-textarea" placeholder="Detail any critical baseline metrics dependencies or target filing deadlines here..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-submit">Transmit Encrypted Data Payload &rarr;</button>
+                        </form>
+                    </div>
+
+                    <!-- Verified Address Node Block -->
+                    <div class="office-details-card">
+                        <div class="office-card-header">
+                            <h3>Central Corporate Repository</h3>
+
+                            <p>Verified Coordinate Mapping Node</p>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+                            <!-- Address Block -->
+                            <div class="meta-entry">
+                                <div class="meta-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></div>
+                                <div class="meta-text">
+                                    <h4>Physical Depository Address</h4>
+                                    <address>
+                                        Tax Art Solutions<br>
+                                        No. 97, 1st Main Rd, Ramakrishna Block,<br>
+                                        2nd Block, Thyagaraja Nagar, Basavanagudi,<br>
+                                        Bengaluru, Karnataka — 560070
+                                    </address>
+                                </div>
+                            </div>
+
+                            <!-- Phone Block -->
+
+                            <div class="meta-entry">
+                                <div class="meta-icon" aria-hidden="true"><i class="fa-solid fa-phone-volume"></i></div>
+                                <div class="meta-text">
+                                    <h4>Secure Direct Voice Node</h4>
+                                    <p><a href="tel:+919008212780">+91 90082 12780</a></p>
+                                </div>
+                            </div>
+
+                            <!-- Email Block -->
+                            <div class="meta-entry">
+                                <div class="meta-icon" aria-hidden="true"><i class="fa-solid fa-envelope-open-text"></i></div>
+                                <div class="meta-text">
+                                    <h4>Network Transmission Target</h4>
+                                    <p><a href="mailto:taxartsolutions@gmail.com">taxartsolutions@gmail.com</a></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Sub-Panel Live Map Placeholder Widget Frame -->
+
+                        <div style="background-color: var(--secondary); border: 1px solid rgba(255,255,255,0.05); height: 8rem; border-radius: 4px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem;">
+                            <p style="font-size: 0.8rem; font-family: 'Inter', sans-serif; color: rgba(255,255,255,0.4); line-height: 1.4;">
+                                <i class="fa-solid fa-location-crosshairs" style="color: var(--accent); margin-bottom: 0.25rem; font-size: 1.2rem; display: block;"></i>
+                                Geolocation Active Node<br>Basavanagudi Registry Grid Area
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Production Global Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-wrapper">
+            <div class="footer-brand">
+                <div class="footer-logo-box" aria-hidden="true">TAS</div>
+
+                <div class="footer-brand-text">Tax Art Solutions</div>
+            </div>
+            <div class="footer-links" aria-label="Legal Disclaimers Links">
+                <a href="#" onclick="alert('Fiduciary standard parameters active.'); return false;">Security Protocol</a>
+                <a href="#" onclick="alert('Standard regulatory disclaimer applies.'); return false;">Compliance Framework</a>
+            </div>
+            <div>
+                &copy; 2026 Tax Art Solutions. Calibrated Verification Vectors Active.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Ingestion Success Modal Panel -->
+    <div id="success-alert-modal" class="custom-alert-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="custom-alert-box">
+            <div class="alert-icon" aria-hidden="true"><i class="fa-solid fa-circle-nodes"></i></div>
+            <h3 id="modal-title" class="alert-title">Payload Processed Successfully</h3>
+            <p id="modal-desc" class="alert-message">Your firm records context has been registered into the Tax Art Solutions database framework. An advisor will establish safe validation pipelines shortly.</p>
+            <button class="btn-alert-close" onclick="closeSuccessAlertModal()">Dismiss System Log</button>
+
+        </div>
+    </div>
+
+    <!-- Vanilla Javascript Layout Logic Systems Controllers -->
+    <script>
+        // Collapsible Mobile Dropdown drawer mechanism configuration
+        const menuToggleBtn = document.getElementById('menu-toggle-btn');
+        const mobileDropdownMenu = document.getElementById('mobile-dropdown-menu');
+        const menuIconElement = document.getElementById('menu-icon');
+
+        menuToggleBtn.addEventListener('click', () => {
+            const isMenuExpanded = menuToggleBtn.getAttribute('aria-expanded') === 'true';
+            menuToggleBtn.setAttribute('aria-expanded', !isMenuExpanded);
+            mobileDropdownMenu.classList.toggle('active');
+            
+            if (mobileDropdownMenu.classList.contains('active')) {
+                menuIconElement.className = 'fa-solid fa-xmark';
+            } else {
+                menuIconElement.className = 'fa-solid fa-bars';
+
+            }
+        });
+
+        function toggleMobileMenu() {
+            mobileDropdownMenu.classList.remove('active');
+            menuToggleBtn.setAttribute('aria-expanded', 'false');
+            menuIconElement.className = 'fa-solid fa-bars';
+        }
+
+        // Functional Form Processing & Modal Feedback Machine
+        const successAlertModal = document.getElementById('success-alert-modal');
+
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            
+            // Extract baseline field nodes safely
+            const clientTitleValue = document.getElementById('input-entity-name').value;
+            const practiceTrackSelected = document.getElementById('select-service-track').value;
+            
+
+            console.log(`System Payload Transmitted: ${clientTitleValue} linked to Vector ${practiceTrackSelected}`);
+            
+            // Trigger visual overlay execution pipeline
+            successAlertModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Lock scrolling during modal activation
+        }
+
+        function closeSuccessAlertModal() {
+            successAlertModal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Release scroll dimensions safely
+            document.getElementById('intake-form').reset(); // Clear state parameters
+        }
+
+        // Close modal on escape focus click
+        window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && successAlertModal.style.display === 'flex') {
+                closeSuccessAlertModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+
